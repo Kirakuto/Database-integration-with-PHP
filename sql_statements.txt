@@ -1,0 +1,75 @@
+CREATE TABLE `usuario` (
+  `nombre_usuario` varchar(255) NOT NULL,
+  `contra_hash` varchar(100) NOT NULL,
+  PRIMARY KEY (`nombre_usuario`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+CREATE TABLE `anime` (
+  `nombre` varchar(100) NOT NULL,
+  `num_episodios` int(10) unsigned NOT NULL,
+  `fecha_pub` date NOT NULL,
+  PRIMARY KEY (`nombre`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `siguiendo` (
+  `usuario` varchar(255) NOT NULL,
+  `anime` varchar(100) NOT NULL,
+  `num_episodio` int(10) unsigned NOT NULL,
+  PRIMARY KEY (`usuario`,`anime`),
+  KEY `siguiendo_anime_FK` (`anime`),
+  CONSTRAINT `siguiendo_anime_FK` FOREIGN KEY (`anime`) REFERENCES `anime` (`nombre`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `siguiendo_usuario_FK` FOREIGN KEY (`usuario`) REFERENCES `usuario` (`nombre_usuario`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO anime(nombre, num_episodios, fecha_pub) VALUES
+('Naruto', 220, '2002-10-03'),
+('One Piece', 1071, '1999-10-20'),
+('Attack on Titan', 87, '2013-04-06'),
+('Demon Slayer', 44, '2019-04-06'),
+('Jujutsu Kaisen', 24, '2020-10-03'),
+('My Hero Academia', 138, '2016-04-03'),
+('Hunter x Hunter', 148, '2011-10-02'),
+('Bleach', 366, '2004-10-05'),
+('Sword Art Online', 96, '2012-07-08'),
+('Tokyo Ghoul', 48, '2014-07-03'),
+('Fullmetal Alchemist: Brotherhood', 64, '2009-04-05'),
+('Death Note', 37, '2006-10-03'),
+('Black Clover', 170, '2017-10-03'),
+('Fairy Tail', 328, '2009-10-12'),
+('One Punch Man', 24, '2015-10-04'),
+('Re:Zero', 50, '2016-04-04'),
+('Steins;Gate', 24, '2011-04-06'),
+('Dragon Ball Z', 291, '1989-04-26'),
+('Dragon Ball Super', 131, '2015-07-05'),
+('Chainsaw Man', 12, '2022-10-12'),
+('Vinland Saga', 48, '2019-07-07'),
+('Blue Lock', 24, '2022-10-09'),
+('Spy x Family', 25, '2022-04-09'),
+('The Rising of the Shield Hero', 38, '2019-01-09'),
+('Overlord', 52, '2015-07-07'),
+('No Game No Life', 12, '2014-04-09'),
+('The Promised Neverland', 23, '2019-01-11'),
+('Erased', 12, '2016-01-08'),
+('Clannad: After Story', 24, '2008-10-03'),
+('Your Lie in April', 22, '2014-10-10'),
+('Code Geass', 50, '2006-10-05'),
+('Fruits Basket', 63, '2019-04-06'),
+('Made in Abyss', 25, '2017-07-07'),
+('Akame ga Kill!', 24, '2014-07-06'),
+('Toradora!', 25, '2008-10-02'),
+('Berserk', 25, '1997-10-07'),
+('Hellsing Ultimate', 10, '2006-02-10'),
+('Neon Genesis Evangelion', 26, '1995-10-04'),
+('Cowboy Bebop', 26, '1998-04-03'),
+('Trigun', 26, '1998-04-01'),
+('Samurai Champloo', 26, '2004-05-20'),
+('Gurren Lagann', 27, '2007-04-01'),
+('Parasyte -The Maxim-', 24, '2014-10-09'),
+('Monster', 74, '2004-04-07'),
+('Great Teacher Onizuka', 43, '1999-06-30'),
+('Kaguya-sama: Love is War', 37, '2019-01-12'),
+('Horimiya', 13, '2021-01-10'),
+('Anohana', 11, '2011-04-15'),
+('The Seven Deadly Sins', 100, '2014-10-05'),
+('Kill la Kill', 24, '2013-10-04');
