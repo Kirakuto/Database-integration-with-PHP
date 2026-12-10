@@ -16,5 +16,6 @@ session_start();
             <p>Repetir contraseña:<input type="password" name="password[]"><p>
                 <input type="submit" name="enviar" value="Autentificar">
         </form>
+        <a href="login.php">Si ya tienes cuenta pulsa aqui</a>
     </body>
 </html>

@@ -27,7 +27,7 @@ class Conexion{
         string $host = 'localhost',
         string $username = 'root',
         string $password = '',
-        string $db = 'text_1_ut6',
+        string $db = 'animes_list',
         int $port = 3307
     ): Conexion {
         if (self::$instance === null) {

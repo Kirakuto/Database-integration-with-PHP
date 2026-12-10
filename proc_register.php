@@ -52,5 +52,5 @@ try {
     $_SESSION["errors"] [] = "El usuario ya esta registrado";
 }
 
-header("Location: myList.php");
+header("Location: animes.php");
 exit;
