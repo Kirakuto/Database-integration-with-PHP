@@ -1,6 +1,7 @@
 <?php
 
 session_start();
+require_once("Conexion.php");
 
 //Method check
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -34,15 +35,15 @@ if (!isset($_POST["username"], $_POST["password"])) {
 $pdo = Conexion::getInstance();
 $conn = $pdo->getConnection();
 
-$password = password_hash($password, PASSWORD_DEFAULT);
+$password = password_hash($password[0], PASSWORD_DEFAULT);
 
 try {
     $sql = "INSERT INTO usuario (nombre_usuario,contra_hash) VALUES(?,?);";
     $stmt = $conn->prepare($sql);
-    $res =$stmt->execute(
-            $nombre,
-            $password
-    );
+    $res =$stmt->execute([
+            $username,
+            $password,
+    ]);
     if(!$res){
         $_SESSION["errors"] [] = "Error al crear la cuenta";
     }

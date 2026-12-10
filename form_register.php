@@ -8,9 +8,9 @@ session_start();
     </head>
     <body>
         <?php
-        require_once 'show_errores.php';
+        require_once 'show_errors.php';
         ?>
-        <form action="proc_registro.php" method="post">
+        <form action="proc_register.php" method="post">
             <p>Nombre:<input type="text" name="username"><p>
             <p>Contraseña:<input type="password" name="password[]"><p>
             <p>Repetir contraseña:<input type="password" name="password[]"><p>
